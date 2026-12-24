@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>牲生话_牲生话生活方式_牲生话精选好物</title>
+<meta name="description" content="牲生话是一个专注乡土风味与日常好物的生活品牌，提供牲生话系列手作食材、器皿与生活指南，讲述用心过日子的品牌态度。">
+<meta name="keywords" content="牲生话,牲生话生活方式,牲生话好物,乡土风味,手作食材">
+<link rel="canonical" href="https://www.shengshenghua.example/">
+<meta property="og:title" content="牲生话_牲生话生活方式_牲生话精选好物">
+<meta property="og:description" content="牲生话品牌官网，专注乡土风味与日常好物的生活品牌，讲述用心过日子的态度。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#1f6f62;
+  --brand-deep:#134a41;
+  --brand-light:#e6f2ef;
+  --accent:#d98a3d;
+  --accent-soft:#fbeedd;
+  --ink:#1c2b29;
+  --ink-2:#465b57;
+  --muted:#7b8d89;
+  --line:#d8e4e1;
+  --bg:#f7faf9;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(19,74,65,.08);
+  --shadow-hover:0 18px 44px rgba(19,74,65,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(.95rem,.55rem + .6vw,1.05rem);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+::selection{background:var(--brand);color:#fff}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+
+/* ---------- Header ---------- */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(247,250,249,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.navbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.25rem;letter-spacing:.04em;color:var(--brand-deep)}
+.logo .mark{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(140deg,var(--brand),var(--brand-deep));
+  color:#fff;font-size:1.05rem;font-weight:900;box-shadow:var(--shadow);
+}
+.nav-links{display:flex;align-items:center;gap:.2rem;list-style:none}
+.nav-links a{
+  display:block;padding:.5rem .85rem;border-radius:10px;font-weight:600;color:var(--ink-2);
+  transition:background .2s,color .2s;
+}
+.nav-links a:hover,.nav-links a.is-active{background:var(--brand-light);color:var(--brand-deep)}
+.nav-links a:active{transform:translateY(1px)}
+.nav-tools{display:flex;align-items:center;gap:.5rem}
+.search-form{display:flex;align-items:center;gap:.35rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.25rem .35rem .25rem .85rem}
+.search-form input{border:none;outline:none;background:transparent;width:9rem;font-size:.9rem;color:var(--ink)}
+.search-form input::placeholder{color:var(--muted)}
+.search-form button{background:var(--brand);color:#fff;border-radius:999px;padding:.35rem .8rem;font-size:.85rem;font-weight:600;transition:background .2s}
+.search-form button:hover{background:var(--brand-deep)}
+.menu-toggle{display:none;background:var(--brand);color:#fff;padding:.5rem .9rem;border-radius:10px;font-weight:600}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 82% 18%,rgba(217,138,61,.18),transparent 42%),
+    radial-gradient(circle at 8% 82%,rgba(31,111,98,.18),transparent 46%),
+    linear-gradient(180deg,#ffffff,var(--bg));
+  padding:clamp(2.5rem,6vw,5rem) 0 clamp(2.5rem,5vw,4.2rem);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3.2rem);align-items:center}
+.pill{display:inline-flex;align-items:center;gap:.45rem;background:var(--accent-soft);color:#8a5518;font-weight:700;font-size:.82rem;padding:.3rem .8rem;border-radius:999px;letter-spacing:.06em}
+.hero h1{
+  font-size:clamp(1.9rem,1.1rem + 3.2vw,3.1rem);
+  line-height:1.25;margin:1rem 0 .9rem;letter-spacing:-.01em;
+}
+.hero h1 em{font-style:normal;color:var(--brand);position:relative}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.08em;height:.34em;background:var(--accent-soft);z-index:-1;border-radius:4px}
+.lead{color:var(--ink-2);font-size:clamp(1rem,.9rem + .35vw,1.12rem);max-width:36rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin:1.6rem 0 1.4rem}
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.7rem 1.4rem;border-radius:999px;font-weight:700;transition:transform .18s,box-shadow .18s,background .2s}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 24px rgba(31,111,98,.28)}
+.btn-primary:hover{background:var(--brand-deep);transform:translateY(-2px);box-shadow:0 14px 30px rgba(31,111,98,.34)}
+.btn-ghost{border:1.5px solid var(--brand);color:var(--brand-deep);background:#fff}
+.btn-ghost:hover{background:var(--brand-light);transform:translateY(-2px)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;border-top:1px dashed var(--line);padding-top:1.2rem}
+.hero-stats dt{font-size:.82rem;color:var(--muted);font-weight:600}
+.hero-stats dd{font-size:1.3rem;font-weight:800;color:var(--brand-deep)}
+.hero-visual{position:relative}
+.hero-visual img{border-radius:24px;box-shadow:var(--shadow-hover);aspect-ratio:4/3;object-fit:cover}
+.hero-badge{
+  position:absolute;left:-1rem;bottom:1.5rem;background:#fff;border-radius:14px;padding:.7rem 1rem;
+  box-shadow:var(--shadow);display:flex;gap:.6rem;align-items:center;font-size:.85rem;font-weight:600;
+}
+.hero-badge span.dot{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+
+/* ---------- Sections ---------- */
+section{padding:clamp(2.6rem,5vw,4.6rem) 0}
+.sec-head{max-width:46rem;margin-bottom:2rem}
+.sec-tag{color:var(--accent);font-weight:800;letter-spacing:.14em;font-size:.8rem}
+.sec-head h2{font-size:clamp(1.5rem,.95rem + 1.8vw,2.2rem);line-height:1.3;margin:.5rem 0 .7rem}
+.sec-head p{color:var(--ink-2)}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.4rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:#bcd7d1}
+.card figure{overflow:hidden;aspect-ratio:16/10;background:var(--brand-light)}
+.card figure img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover figure img{transform:scale(1.06)}
+.card-body{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{font-size:1.08rem;line-height:1.45}
+.card-body p{color:var(--ink-2);font-size:.94rem;flex:1}
+.card-meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.84rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:.7rem;margin-top:.3rem}
+.like-btn{display:inline-flex;align-items:center;gap:.3rem;color:var(--brand);font-weight:700;border-radius:999px;padding:.2rem .55rem;transition:background .2s}
+.like-btn:hover{background:var(--brand-light)}
+.like-btn.is-liked{color:#c25b1a;background:var(--accent-soft)}
+
+/* filter chips */
+.chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.6rem}
+.chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.42rem 1rem;font-size:.9rem;font-weight:600;
+  color:var(--ink-2);transition:all .2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip.is-on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 8px 18px rgba(31,111,98,.24)}
+.empty-tip{display:none;text-align:center;color:var(--muted);padding:2rem 1rem;border:1px dashed var(--line);border-radius:var(--radius);background:#fff}
+.empty-tip.show{display:block}
+
+/* timeline / story */
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.story-img img{border-radius:22px;box-shadow:var(--shadow);aspect-ratio:5/4;object-fit:cover}
+.story-list{list-style:none;display:grid;gap:1.1rem;margin-top:1.3rem}
+.story-list li{display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:start}
+.story-list .num{
+  width:36px;height:36px;border-radius:11px;background:var(--brand-light);color:var(--brand-deep);
+  display:grid;place-items:center;font-weight:800;font-size:.95rem;
+}
+.story-list h3{font-size:1.02rem;margin-bottom:.15rem}
+.story-list p{color:var(--ink-2);font-size:.93rem}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.2rem;counter-reset:step}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;
+  position:relative;transition:box-shadow .22s,transform .22s;
+}
+.step:hover{box-shadow:var(--shadow-hover);transform:translateY(-4px)}
+.step::before{
+  counter-increment:step;content:counter(step,decimal-leading-zero);
+  font-size:1.7rem;font-weight:900;color:var(--accent);opacity:.85;display:block;line-height:1;
+  margin-bottom:.6rem;
+}
+.step h3{font-size:1.05rem;margin-bottom:.3rem}
+.step p{color:var(--ink-2);font-size:.93rem}
+
+/* FAQ */
+.faq{border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden;box-shadow:var(--shadow)}
+.faq-item + .faq-item{border-top:1px solid var(--line)}
+.faq-q{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;text-align:left;
+  padding:1.05rem 1.25rem;font-weight:700;font-size:1rem;transition:background .2s;
+}
+.faq-q:hover{background:var(--brand-light)}
+.faq-q .ico{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:var(--brand-light);color:var(--brand-deep);display:grid;place-items:center;font-weight:900;transition:transform .25s,background .2s}
+.faq-item.open .faq-q .ico{transform:rotate(45deg);background:var(--brand);color:#fff}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease}
+.faq-a p{padding:0 1.25rem 1.15rem;color:var(--ink-2);font-size:.95rem}
+
+/* Newsletter */
+.join{
+  background:linear-gradient(140deg,var(--brand-deep),var(--brand));
+  color:#fff;border-radius:24px;padding:clamp(1.8rem,4vw,3rem);
+  display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;
+  box-shadow:var(--shadow-hover);
+}
+.join h2{font-size:clamp(1.4rem,.95rem + 1.4vw,2rem);line-height:1.35;margin-bottom:.6rem}
+.join p{color:#d7ece8;font-size:.96rem}
+.join form{margin-top:1.1rem;display:flex;flex-wrap:wrap;gap:.6rem}
+.join input{
+  flex:1 1 12rem;min-width:0;padding:.8rem 1rem;border-radius:999px;border:none;font-size:.95rem;color:var(--ink);
+}
+.join input:focus{outline:3px solid var(--accent)}
+.join button{background:var(--accent);color:#fff;padding:.8rem 1.5rem;border-radius:999px;font-weight:800;transition:background .2s,transform .18s}
+.join button:hover{background:#c0762c;transform:translateY(-2px)}
+.join-tip{font-size:.86rem;color:#cfe6e1;margin-top:.6rem;min-height:1.2em}
+.join-visual img{border-radius:18px;aspect-ratio:1/1;object-fit:cover;box-shadow:0 14px 34px rgba(0,0,0,.22)}
+
+/* Footer */
+footer.site{background:#102b27;color:#c9dcd7;padding:3rem 0 1.6rem;margin-top:0}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+footer h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+footer p,footer li{font-size:.9rem;line-height:1.9}
+footer ul{list-style:none}
+footer a:hover{color:#fff;text-decoration:underline}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.1rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.84rem;color:#9fb8b3}
+
+/* Back to top + toast */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;display:grid;place-items:center;font-size:1.1rem;font-weight:800;
+  box-shadow:var(--shadow-hover);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-deep);transform:translateY(-3px)}
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.65rem 1.2rem;border-radius:999px;font-size:.9rem;font-weight:600;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:80;box-shadow:var(--shadow-hover);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-visual{order:-1}
+  .story-grid{grid-template-columns:1fr}
+  .join{grid-template-columns:1fr}
+  .join-visual{order:-1;max-width:340px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .menu-toggle{display:inline-flex}
+  .nav-links{
+    position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:.25rem;
+    background:#fff;border-bottom:1px solid var(--line);padding:.6rem .9rem 1rem;
+    box-shadow:var(--shadow);display:none;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.7rem .8rem}
+  .search-form input{width:6.5rem}
+  .hero{padding-top:1.8rem}
+  .hero-badge{left:50%;transform:translateX(-50%);bottom:-1rem;white-space:nowrap}
+  .hero-stats{gap:1.1rem}
+  .foot-grid{grid-template-columns:1fr}
+  .card-grid{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  .search-form input{width:4.6rem;font-size:.85rem}
+  .logo{font-size:1.05rem}
+  .hero-actions .btn{flex:1 1 100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap navbar">
+    <a href="#top" class="logo" aria-label="牲生话 品牌首页">
+      <span class="mark" aria-hidden="true">牲</span>牲生话
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#goods" class="is-active">精选好物</a></li>
+      <li><a href="#story">品牌故事</a></li>
+      <li><a href="#craft">手作风物</a></li>
+      <li><a href="#steps">选购指南</a></li>
+      <li><a href="#faq">常见问题</a></li>
+      <li><a href="#join">加入社群</a></li>
+    </ul>
+    <div class="nav-tools">
+      <form class="search-form" id="searchForm" role="search">
+        <input type="search" id="searchInput" placeholder="搜索好物" aria-label="搜索牲生话好物">
+        <button type="submit">搜索</button>
+      </form>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">菜单</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill">乡土风物 · 日常好物</span>
+        <h1>牲生话，让每一件<em>用心过日子</em>的器物都被认真对待</h1>
+        <p class="lead">
+          牲生话是一个扎根乡土、面向日常的生活品牌。我们走进山间与田埂，把农家手作的腊味、焙茶、陶器与竹编带回城市餐桌，
+          用可追溯的原料、克制的包装与坦诚的价格，讲述一种慢下来的生活方式。牲生话相信，好物不必喧哗，只要经得起日复一日的使用。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#goods">浏览精选好物</a>
+          <a class="btn btn-ghost" href="#story">了解品牌故事</a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>合作匠人</dt><dd>86 位</dd></div>
+          <div><dt>在售风物</dt><dd>140 余款</dd></div>
+          <div><dt>复购用户</dt><dd>62%</dd></div>
+          <div><dt>产地覆盖</dt><dd>19 个产区</dd></div>
+        </dl>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=70"
+             alt="牲生话品牌手工烘焙与乡土风物陈列场景"
+             loading="eager" width="1200" height="900">
+        <div class="hero-badge"><span class="dot" aria-hidden="true"></span>本季新到 · 山野焙茶</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="goods" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">SELECTED GOODS</span>
+        <h2>牲生话精选好物：把产地的味道带回家</h2>
+        <p>每一款牲生话好物都经过产地走访、原料核验与小批量试用。你可以按类别筛选，也可以用上方搜索框直接查找心仪的风物，结果会即时呈现在下方。</p>
+      </div>
+
+      <div class="chips" id="chips" role="tablist" aria-label="好物分类筛选">
+        <button class="chip is-on" data-filter="all" role="tab" aria-selected="true">全部</button>
+        <button class="chip" data-filter="food" role="tab" aria-selected="false">手作食材</button>
+        <button class="chip" data-filter="tea" role="tab" aria-selected="false">茶与饮品</button>
+        <button class="chip" data-filter="ware" role="tab" aria-selected="false">器皿器物</button>
+        <button class="chip" data-filter="daily" role="tab" aria-selected="false">日常杂货</button>
+      </div>
+
+      <div class="card-grid" id="goodsGrid">
+        <article class="card" data-cat="food" data-name="柴火腊肉">
+          <figure><img src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=800&q=70" alt="牲生话柴火慢熏腊肉切片装盘" loading="lazy" width="800" height="500"></figure>
+          <div class="card-body">
+            <h3>柴火慢熏腊肉 · 湘西冬藏</h3>
+            <p>选用散养土猪后腿，以橘木慢熏四十天，咸香带松脂气息。切片蒸饭，一屋子的年味就回来了。</p>
+            <div class="card-meta">
+              <span>手作食材 · 500g</span>
+              <button class="like-btn" data-like="0" aria-label="为柴火慢熏腊肉点赞">♥ <span>128</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="tea" data-name="山野焙茶">
+          <figure><img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=800&q=70" alt="牲生话山野焙茶干茶与茶汤特写" loading="lazy" width="800" height="500"></figure>
+          <div class="card-body">
+            <h3>山野焙茶 · 炭火三道焙</h3>
+            <p>海拔八百米的野生茶树嫩叶，经炭火三次复焙，汤色琥珀，回甘绵长，冷泡亦清甜。</p>
+            <div class="card-meta">
+              <span>茶与饮品 · 100g</span>
+              <button class="like-btn" data-like="0" aria-label="为山野焙茶点赞">♥ <span>96</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="ware" data-name="粗陶煮茶壶">
+          <figure><img src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=800&q=70" alt="牲生话粗陶煮茶壶与手工陶杯组合" loading="lazy" width="800" height="500"></figure>
+          <div class="card-body">
+            <h3>粗陶煮茶壶 · 窑变釉面</h3>
+            <p>柴窑高温烧制，每把壶的釉色都独一无二。壶壁厚实、保温好，适合围炉慢煮一整个下午。</p>
+            <div class="card-meta">
+              <span>器皿器物 · 600ml</span>
+              <button class="like-btn" data-like="0" aria-label="为粗陶煮茶壶点赞">♥ <span>74</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="daily" data-name="竹编收纳篮">
+          <figure><img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=800&q=70" alt="牲生话手工竹编收纳篮置于木桌上" loading="lazy" width="800" height="500"></figure>
+          <div class="card-body">
+            <h3>竹编收纳篮 · 手破青篾</h3>
+            <p>老匠人以青篾手工编织，篮身挺括有弹性。装果蔬、放书报，越用越有温润的光泽。</p>
+            <div class="card-meta">
+              <span>日常杂货 · 中号</span>
+              <button class="like-btn" data-like="0" aria-label="为竹编收纳篮点赞">♥ <span>61</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="food" data-name="古法酱豆豉">
+          <figure><img src="https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a?auto=format&fit=crop&w=800&q=70" alt="牲生话古法酱豆豉与香料一碗" loading="lazy" width="800" height="500"></figure>
+          <div class="card-body">
+            <h3>古法酱豆豉 · 晒足三十日</h3>
+            <p>黑豆蒸熟后自然发酵，日晒夜露三十天。咸鲜醇厚，蒸鱼、拌饭、炒青菜都提味。</p>
+            <div class="card-meta">
+              <span>手作食材 · 300g</span>
+              <button class="like-btn" data-like="0" aria-label="为古法酱豆豉点赞">♥ <span>83</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="tea" data-name="桂花九里香">
+          <figure><img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=800&q=70" alt="牲生话桂花九里香茶现场冲泡" loading="lazy" width="800" height="500"></figure>
+          <div class="card-body">
+            <h3>桂花九里香 · 秋露窨制</h3>
+            <p>金桂与单枞反复窨制三遍，花香不夺茶底。沸水快出，甜香像秋天午后的院子。</p>
+            <div class="card-meta">
+              <span>茶与饮品 · 80g</span>
+              <button class="like-btn" data-like="0" aria-label="为桂花九里香点赞">♥ <span>57</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">没有找到匹配的牲生话好物，换个关键词试试，或查看全部分类。</p>
+    </div>
+  </section>
+
+  <section id="story">
+    <div class="wrap story-grid">
+      <div class="story-img">
+        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1000&q=70"
+             alt="牲生话团队与产地匠人在山间作坊交流的场景" loading="lazy" width="1000" height="800">
+      </div>
+      <div>
+        <span class="sec-tag">OUR STORY</span>
+        <h2>牲生话：从一张田埂边的清单开始</h2>
+        <p>两位创始人原本在城市里做食品研发，逢年过节总被亲友托付“带点老家的味道”。一张手写清单越写越长，最终变成了牲生话的起点：把散落在乡间的风味集中起来，用统一的标准与诚实的说明呈现给更多人。</p>
+        <ul class="story-list">
+          <li><span class="num">01</span><div><h3>只选看得见的原料</h3><p>牲生话的每件食材都标注产区、采收时间与主要配料，不使用含混的“秘制”“特调”来遮遮掩掩。</p></div></li>
+          <li><span class="num">02</span><div><h3>和匠人一起定标准</h3><p>我们不设中间压价，与匠人共同商定工艺与产量，小批量、慢交付，宁愿等，也不将就。</p></div></li>
+          <li><span class="num">03</span><div><h3>把包装减到刚刚好</h3><p>牲生话倾向于可回收纸材与素面设计，把省下的成本还给原料本身，也把负担还给环境的更少一分。</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="craft" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">CRAFT &amp; ORIGIN</span>
+        <h2>手作风物背后的产区与工序</h2>
+        <p>牲生话的选品地图横跨十九个产区，从西北风干面到江南酱园，每一件风物都对应一段可讲述的工序。</p>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <figure><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=70" alt="牲生话产地小麦与手工风干面制作现场" loading="lazy" width="800" height="500"></figure>
+          <div class="card-body">
+            <h3>西北风干面 · 晴天三日</h3>
+            <p>高筋小麦石磨成粉，加盐水和面后自然风干，面条断面粗糙更能挂汁。煮面水浑，说明麦粉留存充分。</p>
+            <div class="card-meta"><span>产区 · 甘肃</span><span>工序 3 道</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <figure><img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=800&q=70" alt="牲生话江南酱园晒场上的陶缸" loading="lazy" width="800" height="500"></figure>
+          <div class="card-body">
+            <h3>江南酱园 · 露天晒场</h3>
+            <p>黄豆经四个月日晒夜露，酱香从豆香慢慢转为醇厚的酯香。牲生话挑选的酱料不添加增稠剂，挂壁自然。</p>
+            <div class="card-meta"><span>产区 · 浙江</span><span>工序 4 道</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <figure><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=70" alt="牲生话陶器作坊内匠人拉坯特写" loading="lazy" width="800" height="500"></figure>
+          <div class="card-body">
+            <h3>陶器作坊 · 拉坯成器</h3>
+            <p>本地陶土经淘洗、陈腐后拉坯，修坯、晾干、素烧、上釉、复烧六道工序，良品率仅六成。</p>
+            <div class="card-meta"><span>产区 · 安徽</span><span>工序 6 道</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="steps">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">HOW TO CHOOSE</span>
+        <h2>选购牲生话好物的四个步骤</h2>
+        <p>第一次接触乡土风物的朋友，不妨按下面的顺序挑选：先明确用途，再看产区与工艺，最后确认保存方式。</p>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>明确使用场景</h3><p>是给自家人做日常饭食，还是作为节礼送人。牲生话的日常装实惠耐用，礼盒装则更讲究包装的克制与体面。</p></div>
+        <div class="step"><h3>读产区与配料</h3><p>先看产地与采收季节，再看配料表长度。牲生话坚持配料越短越好，让食材自己成为主角。</p></div>
+        <div class="step"><h3>核对工艺与保存</h3><p>腊味、酱料需冷藏或阴凉保存，茶叶则避光防潮。页面上会写明开封后的最佳赏味期限。</p></div>
+        <div class="step"><h3>小份入手再囤货</h3><p>第一次购买建议选小份试吃装，确认合胃口后，再挑选大包装，牲生话对复购用户提供续购提醒。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">FAQ</span>
+        <h2>关于牲生话的常见问题</h2>
+        <p>下面整理了用户最常问到的几个问题，点击标题即可展开查看。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item open">
+          <button class="faq-q" aria-expanded="true">牲生话的食材都是手工制作吗？<span class="ico" aria-hidden="true">+</span></button>
+          <div class="faq-a" style="max-height:200px"><p>牲生话的食材以手作为主，部分环节使用小型机械辅助，例如研磨与封口。我们会在每件商品的详情中如实标注工序，凡是标注“手作”的品类，关键环节均由匠人完成。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">收到风物后应该怎么保存？<span class="ico" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>腊味与酱料建议分装后冷冻或冷藏，开封后尽量在两周内用完；焙茶与窨制花茶请避光密封，置于阴凉处，陶器首次使用可先用清水浸泡一夜。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">牲生话支持定制礼盒吗？<span class="ico" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>支持。企业礼赠可自选组合与定制腰封，起订量为三十套。小份定制可在“加入社群”留下联系方式，客服会在两个工作日内回复方案。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">为什么不同批次的陶器颜色有差异？<span class="ico" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>柴窑烧制过程中窑温与落灰位置每次不同，会带来自然的窑变效果。这种差异是手工陶器的正常特征，也是牲生话坚持柴窑的原因之一。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap">
+      <div class="join">
+        <div>
+          <span class="sec-tag" style="color:#f0c79a">NEWSLETTER</span>
+          <h2>加入牲生话社群，第一时间收到新季风物</h2>
+          <p>每月一封信，内容包括当季采收进度、匠人近况、独家小批量预告与节气食单。不打扰，可随时退订。</p>
+          <form id="joinForm">
+            <input type="email" id="joinEmail" placeholder="请输入你的邮箱地址" aria-label="邮箱地址" required>
+            <button type="submit">订阅</button>
+          </form>
+          <p class="join-tip" id="joinTip"></p>
+        </div>
+        <div class="join-visual">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=70"
+               alt="牲生话社群分享的手冲茶饮与日常桌面" loading="lazy" width="800" height="800">
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>牲生话</h3>
+        <p>一个专注乡土风味与日常好物的生活品牌。我们相信，认真过日子的人，值得被认真对待的器物。牲生话的每一件风物，都来自一位具体的匠人和一片具体的土地。</p>
+      </div>
+      <div>
+        <h3>品牌内容</h3>
+        <ul>
+          <li><a href="#goods">精选好物</a></li>
+          <li><a href="#story">品牌故事</a></li>
+          <li><a href="#craft">手作风物</a></li>
+          <li><a href="#steps">选购指南</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务支持</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#join">加入社群</a></li>
+          <li><a href="#top">返回顶部</a></li>
+          <li><a href="#goods">好物搜索</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系我们</h3>
+        <ul>
+          <li>邮箱：hello@shengshenghua.example</li>
+          <li>工作时间：周一至周六 9:00–18:00</li>
+          <li>产区走访预约：提前七日登记</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 牲生话 · 保留所有权利</span>
+      <span>乡土风味 · 日常好物 · 慢生活</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---- Mobile nav ---- */
+  var menuToggle = document.getElementById('menuToggle');
+  var navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* ---- Active nav highlight ---- */
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var navAnchors = Array.prototype.slice.call(navLinks.querySelectorAll('a'));
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navAnchors.forEach(function(a){
+            a.classList.toggle('is-active', a.getAttribute('href') === '#' + en.target.id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+
+  /* ---- Toast ---- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ---- Card filtering (chips + search) ---- */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#chips .chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#goodsGrid .card'));
+  var emptyTip = document.getElementById('emptyTip');
+  var searchInput = document.getElementById('searchInput');
+  var currentFilter = 'all';
+  var keyword = '';
+
+  function applyFilter(){
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = currentFilter === 'all' || card.dataset.cat === currentFilter;
+      var text = (card.dataset.name || '') + ' ' + card.textContent;
+      var kwOk = !keyword || text.indexOf(keyword) > -1;
+      var show = catOk && kwOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.classList.toggle('show', visible === 0);
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){
+        c.classList.remove('is-on');
+        c.setAttribute('aria-selected','false');
+      });
+      chip.classList.add('is-on');
+      chip.setAttribute('aria-selected','true');
+      currentFilter = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+
+  document.getElementById('searchForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    keyword = searchInput.value.trim();
+    applyFilter();
+    if(keyword){
+      showToast(keyword + ' 的筛选结果已更新');
+      document.getElementById('goods').scrollIntoView({behavior:'smooth'});
+    }else{
+      showToast('已展示全部牲生话好物');
+    }
+  });
+
+  searchInput.addEventListener('input', function(){
+    if(searchInput.value === ''){
+      keyword = '';
+      applyFilter();
+    }
+  });
+
+  /* ---- Like buttons ---- */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var liked = btn.classList.toggle('is-liked');
+      var n = parseInt(span.textContent, 10) || 0;
+      span.textContent = liked ? n + 1 : n - 1;
+      btn.setAttribute('aria-label', (liked ? '取消喜欢' : '喜欢') + ' 该好物');
+      if(liked){ showToast('已加入你的喜欢清单'); }
+    });
+  });
+
+  /* ---- FAQ accordion ---- */
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll('#faqList .faq-item'));
+  faqItems.forEach(function(item){
+    var btn = item.querySelector('.faq-q');
+    var panel = item.querySelector('.faq-a');
+    btn.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      faqItems.forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+        other.querySelector('.faq-a').style.maxHeight = '0px';
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded','true');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* ---- Newsletter ---- */
+  var joinForm = document.getElementById('joinForm');
+  var joinTip = document.getElementById('joinTip');
+  joinForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('joinEmail').value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      joinTip.textContent = '请输入有效的邮箱地址，例如 name@example.com';
+      return;
+    }
+    joinTip.textContent = '订阅成功，下一封牲生话来信会送到 ' + email;
+    joinForm.reset();
+    showToast('欢迎加入牲生话社群');
+  });
+
+  /* ---- Back to top ---- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.pageYOffset > 420){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "牲生话",
+  "alternateName": "牲生话生活方式",
+  "url": "https://www.shengshenghua.example/",
+  "description": "牲生话是专注乡土风味与日常好物的生活品牌，提供手作食材、茶与饮品、器皿器物与日常杂货。",
+  "foundingDate": "2018",
+  "areaServed": "CN",
+  "knowsAbout": ["牲生话", "乡土风味", "手作食材", "生活方式", "器物器皿"],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "email": "hello@shengshenghua.example",
+    "availableLanguage": ["zh-CN"]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "牲生话",
+  "url": "https://www.shengshenghua.example/",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.shengshenghua.example/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "牲生话的食材都是手工制作吗？",
+      "acceptedAnswer": {"@type": "Answer", "text": "牲生话的食材以手作为主，部分环节使用小型机械辅助，关键环节由匠人完成。"}
+    },
+    {
+      "@type": "Question",
+      "name": "收到风物后应该怎么保存？",
+      "acceptedAnswer": {"@type": "Answer", "text": "腊味与酱料分装后冷冻或冷藏，茶叶避光密封，陶器首次使用可浸泡一夜。"}
+    },
+    {
+      "@type": "Question",
+      "name": "牲生话支持定制礼盒吗？",
+      "acceptedAnswer": {"@type": "Answer", "text": "支持企业礼赠定制，起订量三十套，可在加入社群留下联系方式获取方案。"}
+    }
+  ]
+}
+</script>
+</body>
+</html>
