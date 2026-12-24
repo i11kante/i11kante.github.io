@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>七七影大全追剧电脑版_电脑端在线追剧_高清影视聚合平台</title>
+<meta name="description" content="七七影大全追剧电脑版是面向桌面大屏的影视聚合追剧工具，支持高清播放、剧集连播、收藏管理与多线路切换，让电脑端追剧更顺畅。">
+<meta name="keywords" content="七七影大全追剧电脑版,电脑端追剧,影视聚合,高清追剧软件">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#2b4de0;
+  --brand-dark:#1b2f9e;
+  --brand-soft:#e8ecff;
+  --accent:#f2506e;
+  --ink:#11162b;
+  --ink-2:#3c4467;
+  --muted:#6d7595;
+  --line:#dfe3f2;
+  --bg:#f5f6fc;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(24,33,80,.08);
+  --shadow-hover:0 18px 46px rgba(24,33,80,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(.94rem, .55vw + .78rem, 1.05rem);
+  overflow-x:hidden;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== Header ===== */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.9);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:.75rem 0;
+}
+.logo{
+  display:flex;align-items:center;gap:.6rem;
+  font-weight:800;font-size:clamp(1.05rem,1.2vw+ .7rem,1.3rem);
+  letter-spacing:.5px;color:var(--brand-dark);
+}
+.logo-mark{
+  width:2.15rem;height:2.15rem;flex:0 0 auto;border-radius:.65rem;
+  background:linear-gradient(135deg,var(--brand),#7a8bff 60%,var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.95rem;font-weight:700;
+  box-shadow:0 6px 16px rgba(43,77,224,.35);
+}
+.nav-toggle{
+  display:none;width:2.6rem;height:2.6rem;border-radius:.7rem;
+  border:1px solid var(--line);background:#fff;align-items:center;justify-content:center;
+}
+.nav-toggle span{display:block;width:1.2rem;height:2px;background:var(--ink);border-radius:2px;position:relative;transition:.25s}
+.nav-toggle span::before,.nav-toggle span::after{
+  content:"";position:absolute;left:0;width:1.2rem;height:2px;background:var(--ink);border-radius:2px;transition:.25s;
+}
+.nav-toggle span::before{top:-6px}
+.nav-toggle span::after{top:6px}
+.nav-toggle[aria-expanded="true"] span{background:transparent}
+.nav-toggle[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+
+.main-nav ul{display:flex;gap:.35rem;align-items:center}
+.main-nav a{
+  display:block;padding:.55rem .85rem;border-radius:.6rem;
+  color:var(--ink-2);font-weight:500;font-size:.95rem;transition:.2s;
+}
+.main-nav a:hover{background:var(--brand-soft);color:var(--brand-dark)}
+.header-cta{
+  padding:.6rem 1.15rem;border-radius:999px;color:#fff;font-weight:600;font-size:.9rem;
+  background:linear-gradient(135deg,var(--brand),var(--brand-dark));
+  box-shadow:0 8px 20px rgba(43,77,224,.28);transition:.22s;white-space:nowrap;
+}
+.header-cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(43,77,224,.36)}
+
+/* ===== Hero ===== */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(150deg,#0f1740 0%,#1c2a72 45%,#2b4de0 100%);
+  color:#fff;padding:clamp(2.6rem,6vw,4.6rem) 0 clamp(3rem,6vw,5rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% 40%;height:70%;
+  background:radial-gradient(circle at 50% 0%,rgba(242,80,110,.35),transparent 70%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;position:relative;z-index:1}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.35rem .9rem;border-radius:999px;font-size:.82rem;font-weight:600;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  color:#dfe6ff;letter-spacing:.4px;
+}
+.eyebrow i{width:.5rem;height:.5rem;border-radius:50%;background:#7dffb2;box-shadow:0 0 0 4px rgba(125,255,178,.25)}
+.hero h1{
+  font-size:clamp(1.6rem,3.4vw+ .6rem,2.75rem);
+  line-height:1.25;margin:1rem 0 .9rem;letter-spacing:.5px;font-weight:800;
+}
+.hero h1 em{font-style:normal;color:#9fb0ff}
+.hero p.lead{color:#c9d3ff;font-size:clamp(.95rem,1vw+ .6rem,1.08rem);max-width:34rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:1.7rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.78rem 1.5rem;border-radius:999px;font-weight:600;font-size:.95rem;
+  transition:.22s;white-space:nowrap;
+}
+.btn-primary{background:linear-gradient(135deg,#ffd76a,#f2506e);color:#191326;box-shadow:0 10px 26px rgba(242,80,110,.4)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(242,80,110,.5)}
+.btn-ghost{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.2)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:2.2rem}
+.hero-stats div{min-width:5.5rem}
+.hero-stats strong{display:block;font-size:clamp(1.25rem,1.6vw+.7rem,1.7rem);color:#fff;font-weight:800;line-height:1.2}
+.hero-stats span{font-size:.82rem;color:#a8b5f5}
+
+.hero-visual{
+  position:relative;border-radius:22px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 28px 70px rgba(6,10,40,.55);
+  transform:rotate(-1.4deg);
+}
+.hero-visual img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.hero-visual figcaption{
+  position:absolute;inset:auto 0 0 0;padding:1.1rem 1.2rem;
+  background:linear-gradient(transparent,rgba(6,10,40,.88));
+  font-size:.86rem;color:#dbe2ff;
+}
+.play-badge{
+  position:absolute;top:1rem;left:1rem;display:flex;align-items:center;gap:.45rem;
+  padding:.35rem .8rem;border-radius:999px;font-size:.78rem;font-weight:700;
+  background:rgba(242,80,110,.92);color:#fff;
+}
+
+/* ===== Section base ===== */
+section{padding:clamp(2.8rem,5vw,4.2rem) 0}
+.section-head{max-width:44rem;margin-bottom:2rem}
+.section-head .tag{
+  display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:1.2px;
+  color:var(--brand);background:var(--brand-soft);padding:.28rem .8rem;border-radius:999px;
+}
+.section-head h2{
+  font-size:clamp(1.3rem,1.8vw+.75rem,1.85rem);margin:.8rem 0 .6rem;
+  line-height:1.35;font-weight:800;
+}
+.section-head p{color:var(--muted);font-size:.98rem}
+
+/* ===== Feature cards ===== */
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.2rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem 1.4rem;box-shadow:var(--shadow);
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:#c3cdf5}
+.card .ico{
+  width:2.9rem;height:2.9rem;border-radius:.85rem;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),#6f83ff);color:#fff;font-size:1.2rem;
+  margin-bottom:.9rem;box-shadow:0 8px 18px rgba(43,77,224,.26);
+}
+.card h3{font-size:1.05rem;margin-bottom:.45rem;font-weight:700}
+.card p{color:var(--ink-2);font-size:.92rem}
+
+/* ===== Filter / library ===== */
+.library-panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(1.2rem,2.4vw,2rem);box-shadow:var(--shadow)}
+.toolbar{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;justify-content:space-between;margin-bottom:1.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  padding:.45rem 1rem;border-radius:999px;border:1px solid var(--line);
+  background:#fff;font-size:.88rem;color:var(--ink-2);font-weight:500;transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.is-active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(43,77,224,.3)}
+.search-box{display:flex;align-items:center;gap:.5rem;border:1px solid var(--line);border-radius:999px;padding:.35rem .35rem .35rem 1rem;background:#fafbff;min-width:min(20rem,100%)}
+.search-box input{border:0;background:transparent;outline:none;font-size:.92rem;flex:1;padding:.35rem 0;color:var(--ink)}
+.search-box input::placeholder{color:#9aa2c2}
+.search-box button{
+  padding:.5rem 1.1rem;border-radius:999px;background:var(--brand);color:#fff;font-size:.85rem;font-weight:600;transition:.2s;
+}
+.search-box button:hover{background:var(--brand-dark)}
+
+.grid-media{display:grid;grid-template-columns:repeat(auto-fill,minmax(13.5rem,1fr));gap:1.2rem}
+.media{
+  background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  transition:transform .25s,box-shadow .25s,border-color .25s;display:flex;flex-direction:column;
+}
+.media:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:#c3cdf5}
+.media-thumb{position:relative;overflow:hidden;background:#e9ecfa}
+.media-thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .5s}
+.media:hover .media-thumb img{transform:scale(1.07)}
+.badge{
+  position:absolute;top:.6rem;left:.6rem;padding:.2rem .6rem;border-radius:.45rem;
+  font-size:.72rem;font-weight:700;background:rgba(17,22,43,.78);color:#fff;backdrop-filter:blur(4px);
+}
+.badge.hot{background:rgba(242,80,110,.92)}
+.media-body{padding:.9rem 1rem 1.05rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.media-body h3{font-size:.98rem;font-weight:700;line-height:1.4}
+.media-meta{font-size:.8rem;color:var(--muted);display:flex;gap:.6rem;flex-wrap:wrap}
+.media-body p{font-size:.85rem;color:var(--ink-2)}
+.media-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.7rem;border-top:1px dashed var(--line)}
+.like-btn{display:inline-flex;align-items:center;gap:.35rem;font-size:.83rem;color:var(--muted);transition:.2s;padding:.2rem .4rem;border-radius:.4rem}
+.like-btn:hover{color:var(--accent);background:#fff0f3}
+.like-btn.is-liked{color:var(--accent);font-weight:700}
+.fav-btn{font-size:.8rem;color:var(--muted);padding:.25rem .6rem;border-radius:.4rem;border:1px solid var(--line);transition:.2s}
+.fav-btn:hover{border-color:var(--brand);color:var(--brand)}
+.fav-btn.is-fav{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-dark);font-weight:600}
+.empty-result{grid-column:1/-1;text-align:center;padding:2.4rem 1rem;color:var(--muted);border:1px dashed var(--line);border-radius:14px;background:#fafbff}
+
+/* ===== Platform comparison ===== */
+.platform-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.4rem,3vw,2.6rem);align-items:center}
+.compare-table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);font-size:.9rem}
+.compare-table th,.compare-table td{padding:.85rem 1rem;text-align:left;border-bottom:1px solid var(--line)}
+.compare-table thead th{background:var(--brand-dark);color:#fff;font-weight:600;font-size:.88rem}
+.compare-table tbody tr:last-child td{border-bottom:0}
+.compare-table tbody tr:hover{background:#f7f8fe}
+.compare-table td:first-child{font-weight:600;color:var(--ink)}
+.tick{color:#12a05c;font-weight:700}
+.cross{color:#c2c7db}
+.visual-frame{border-radius:18px;overflow:hidden;box-shadow:var(--shadow-hover);border:1px solid var(--line);position:relative}
+.visual-frame img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.visual-frame figcaption{
+  position:absolute;bottom:0;left:0;right:0;padding:1rem 1.1rem;font-size:.84rem;color:#eef1ff;
+  background:linear-gradient(transparent,rgba(15,23,64,.9));
+}
+
+/* ===== Compatibility / FAQ ===== */
+.faq{display:grid;gap:.85rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.faq-item:hover{border-color:#c3cdf5}
+.faq-q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:1rem 1.2rem;text-align:left;font-weight:600;font-size:.96rem;color:var(--ink);
+}
+.faq-q .qmark{
+  width:1.7rem;height:1.7rem;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:1rem;line-height:1;transition:.25s;
+}
+.faq-item.is-open .qmark{background:var(--brand);color:#fff;transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease;padding:0 1.2rem}
+.faq-item.is-open .faq-a{max-height:20rem;padding-bottom:1.15rem}
+.faq-a p{color:var(--ink-2);font-size:.9rem}
+
+/* ===== Join / download ===== */
+.join{
+  background:linear-gradient(140deg,#141d4d,#2b4de0 78%);
+  color:#fff;border-radius:26px;padding:clamp(1.8rem,4vw,3rem);
+  position:relative;overflow:hidden;
+}
+.join::before{
+  content:"";position:absolute;right:-6rem;top:-6rem;width:22rem;height:22rem;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,215,106,.35),transparent 65%);
+}
+.join-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:1.8rem;align-items:center;position:relative;z-index:1}
+.join h2{font-size:clamp(1.3rem,1.8vw+.8rem,1.8rem);margin-bottom:.7rem;line-height:1.35}
+.join p{color:#cdd6ff;font-size:.95rem;margin-bottom:1.3rem}
+.join-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.join-list{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:1.2rem 1.3rem}
+.join-list li{display:flex;gap:.6rem;align-items:flex-start;font-size:.88rem;color:#e2e8ff;padding:.35rem 0}
+.join-list li::before{content:"✓";color:#7dffb2;font-weight:700}
+.share-row{margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+.btn-mini{
+  padding:.55rem 1.1rem;border-radius:999px;font-size:.85rem;font-weight:600;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;transition:.2s;
+}
+.btn-mini:hover{background:rgba(255,255,255,.26)}
+.btn-mini.is-done{background:#7dffb2;color:#0d2136;border-color:#7dffb2}
+
+/* ===== Footer ===== */
+.site-footer{background:#0d1330;color:#aab4dd;padding:2.6rem 0 1.6rem;margin-top:0}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.8rem;padding-bottom:1.8rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.site-footer h4{color:#fff;font-size:.95rem;margin-bottom:.8rem;font-weight:700}
+.site-footer a{font-size:.88rem;color:#aab4dd;transition:.2s}
+.site-footer a:hover{color:#fff}
+.footer-links li{padding:.28rem 0}
+.footer-brand p{font-size:.88rem;margin-top:.7rem;max-width:24rem;color:#939dc7}
+.footer-bottom{padding-top:1.1rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.82rem;color:#7c86b0}
+
+/* ===== Toast & Top ===== */
+#toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,1.4rem);
+  background:rgba(17,22,43,.94);color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.86rem;opacity:0;pointer-events:none;transition:.28s;z-index:99;
+  box-shadow:0 14px 34px rgba(0,0,0,.32);
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.4rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  background:var(--brand);color:#fff;display:grid;place-items:center;font-size:1.05rem;
+  box-shadow:0 12px 26px rgba(43,77,224,.42);opacity:0;transform:translateY(1rem);
+  pointer-events:none;transition:.28s;z-index:80;
+}
+#toTop.show{opacity:1;transform:translateY(0);pointer-events:auto}
+#toTop:hover{background:var(--brand-dark)}
+
+/* ===== Media Queries ===== */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-visual{transform:none;max-width:38rem}
+  .platform-layout{grid-template-columns:1fr}
+  .join-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:flex}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    max-height:0;overflow:hidden;transition:max-height .3s ease;box-shadow:0 18px 34px rgba(24,33,80,.12);
+  }
+  .main-nav.open{max-height:24rem}
+  .main-nav ul{flex-direction:column;align-items:stretch;gap:0;padding:.6rem 0}
+  .main-nav a{padding:.85rem 5vw;border-radius:0}
+  .header-cta{display:none}
+  .hero-stats{gap:1.1rem}
+  .hero-stats div{min-width:4.4rem}
+  .toolbar{flex-direction:column;align-items:stretch}
+  .search-box{min-width:100%}
+  .grid-media{grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:.9rem}
+  .footer-grid{grid-template-columns:1fr;gap:1.4rem}
+  .compare-table{font-size:.82rem}
+  .compare-table th,.compare-table td{padding:.7rem .65rem}
+}
+@media (max-width:480px){
+  .grid-media{grid-template-columns:1fr}
+  .join-actions .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="七七影大全追剧电脑版首页">
+      <span class="logo-mark" aria-hidden="true">七</span>
+      <span>七七影大全追剧电脑版</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="打开或关闭导航菜单" aria-expanded="false" aria-controls="mainNav">
+      <span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#features">核心功能</a></li>
+        <li><a href="#library">片库筛选</a></li>
+        <li><a href="#platform">大屏体验</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#join">获取客户端</a></li>
+      </ul>
+    </nav>
+    <a class="header-cta" href="#join">下载电脑版</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><i aria-hidden="true"></i>桌面端追剧 · 大屏更沉浸</span>
+        <h1>七七影大全追剧电脑版——把连续追剧的畅快搬上<em>大屏幕</em></h1>
+        <p class="lead">七七影大全追剧电脑版面向桌面大屏而生。同一部剧的更新进度、收藏列表与观看记录在电脑端集中管理，剧集连播、多线路切换与字幕设置一步到位，让每晚的追剧时间不再被琐碎操作打断。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#join">获取电脑版客户端</a>
+          <a class="btn btn-ghost" href="#library">先逛逛片库</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>3600+</strong><span>可筛选剧集条目</span></div>
+          <div><strong>24 条</strong><span>备用播放线路</span></div>
+          <div><strong>4K</strong><span>大屏画质适配</span></div>
+          <div><strong>7×24</strong><span>更新巡检</span></div>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <span class="play-badge">正在连播 · 第 18 集</span>
+        <img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=1200&q=80" alt="七七影大全追剧电脑版在宽屏显示器上播放电视剧的大屏追剧界面" loading="lazy" width="1200" height="750">
+        <figcaption>宽屏模式下剧集列表与播放器并排显示，电脑端追剧不必来回切换窗口。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">核心功能</span>
+        <h2>为电脑端追剧习惯设计的六项能力</h2>
+        <p>七七影大全追剧电脑版把最影响追剧节奏的环节拆开重做：入口要快、跳集要准、画质要稳、记录要留得住。下面这些能力来自桌面端日常使用的真实场景。</p>
+      </div>
+      <div class="features">
+        <article class="card">
+          <div class="ico" aria-hidden="true">▶</div>
+          <h3>剧集自动连播</h3>
+          <p>看完一集自动衔接下一集，中间只留三秒缓冲提示。追长剧时不必守在键盘前，片尾字幕滚动的同时下一集已经准备就绪。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">⇄</div>
+          <h3>多线路智能切换</h3>
+          <p>每条剧集附带多条播放线路。播放卡顿时可在同一页面内手动换线，换线后进度条位置自动保留，不用重新拖到上次看到的地方。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">◱</div>
+          <h3>宽屏比例适配</h3>
+          <p>针对 21:9 与 16:9 显示器分别提供画面裁切方案，全屏后不留黑边，字幕位置可上下微调，长时间观看眼睛更轻松。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">★</div>
+          <h3>收藏与追更清单</h3>
+          <p>把在追的剧统一放进清单，更新日期与当前集数在列表里直接可见。电脑端收藏的内容与移动端记录保持一致的排序逻辑。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">⌘</div>
+          <h3>快捷键操控</h3>
+          <p>空格暂停、方向键快进快退、F 键进出全屏、→← 精准跳十秒。习惯键盘的观众可以完全不碰鼠标完成整集观看。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">◐</div>
+          <h3>夜间低亮模式</h3>
+          <p>深夜追剧时降低界面整体亮度并弱化白色元素，播放器外的悬浮信息自动收起，屏幕不会在黑暗环境里显得刺眼。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIBRARY -->
+  <section id="library">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">片库筛选</span>
+        <h2>按类型与关键词快速找到今晚想看的那部</h2>
+        <p>片库支持类型标签与关键词双重筛选，输入剧名片段或演员姓名即可即时过滤。点一下卡片上的爱心可以记录喜好，方便下次直接从收藏清单续看。</p>
+      </div>
+
+      <div class="library-panel">
+        <div class="toolbar">
+          <div class="chips" id="chips" role="tablist" aria-label="内容类型筛选">
+            <button class="chip is-active" data-type="all" role="tab" aria-selected="true">全部</button>
+            <button class="chip" data-type="都市" role="tab" aria-selected="false">都市生活</button>
+            <button class="chip" data-type="悬疑" role="tab" aria-selected="false">悬疑推理</button>
+            <button class="chip" data-type="古装" role="tab" aria-selected="false">古装传奇</button>
+            <button class="chip" data-type="纪录" role="tab" aria-selected="false">自然纪录</button>
+            <button class="chip" data-type="动画" role="tab" aria-selected="false">国漫动画</button>
+          </div>
+          <div class="search-box">
+            <label class="sr" for="searchInput">搜索剧名或关键词</label>
+            <input id="searchInput" type="search" placeholder="输入剧名、题材或演员…" autocomplete="off">
+            <button type="button" id="searchBtn">筛选</button>
+          </div>
+        </div>
+
+        <div class="grid-media" id="mediaGrid" aria-live="polite"></div>
+        <p class="empty-result" id="emptyHint" hidden>没有匹配到相关条目，换个关键词试试，或者把筛选切回「全部」。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATFORM -->
+  <section id="platform">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">大屏体验</span>
+        <h2>为什么在电脑上看剧，比手机平板更值得</h2>
+        <p>追剧不只是把视频打开。桌面端的窗口自由、键鼠精度和更大的画面尺寸，会明显改变长时间连续观看的舒适度。下面把几个关键差异放在一起对照。</p>
+      </div>
+
+      <div class="platform-layout">
+        <div>
+          <table class="compare-table">
+            <caption class="sr">电脑端与移动端追剧体验对比表</caption>
+            <thead>
+              <tr><th scope="col">体验维度</th><th scope="col">七七影大全追剧电脑版</th><th scope="col">移动端观看</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>画面尺寸</td><td><span class="tick">可全屏输出到显示器或电视</span></td><td><span class="cross">受机身尺寸限制</span></td></tr>
+              <tr><td>剧集定位</td><td><span class="tick">进度条 + 快捷键秒级跳转</span></td><td><span class="cross">手指拖动易误触</span></td></tr>
+              <tr><td>多任务</td><td><span class="tick">小窗播放，可同时查资料</span></td><td><span class="cross">切换应用即中断</span></td></tr>
+              <tr><td>字幕设置</td><td><span class="tick">字号、位置、透明度可调</span></td><td><span class="cross">选项有限</span></td></tr>
+              <tr><td>连看续航</td><td><span class="tick">插电持续播放，无发热顾虑</span></td><td><span class="cross">长时间掉电明显</span></td></tr>
+              <tr><td>收藏同步</td><td><span class="tick">清单排序清晰、可批量管理</span></td><td><span class="cross">列表展示信息偏少</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="visual-frame">
+          <img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=900&q=80" alt="用户在书桌前使用台式显示器通过七七影大全追剧电脑版观看高清影片" loading="lazy" width="900" height="675">
+          <figcaption>桌面端小窗播放，追剧的同时不妨碍查资料、回消息。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">常见问题</span>
+        <h2>关于七七影大全追剧电脑版，你可能想先弄清楚的几件事</h2>
+        <p>以下问题按日常反馈频率整理，点击任意一条即可展开查看说明。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">电脑版和网页版的使用感受差别在哪？<span class="qmark" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>网页版胜在打开即用，电脑版则把播放器、收藏清单与字幕设置固定在本地，启动后不必反复加载页面资源。连续追看多集时，电脑版的换线与连播更加稳定，快捷键也能直接在焦点的播放器上生效。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">老旧的办公电脑能不能流畅播放？<span class="qmark" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>七七影大全追剧电脑版对硬件要求不高，近八年的主流集成显卡机型即可流畅播放 1080P。若出现卡顿，可在播放器内把解码方式切到软解兼容模式，并选择码率更低的线路。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">收藏的剧集换了设备还在吗？<span class="qmark" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>收藏清单与观看进度按账号维度保存，在另一台电脑上登录后即可看到相同的列表顺序。若两台设备观看同一部剧，会以最近一次观看位置为准，避免重复从第一集开始。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">播放时字幕太小或挡住画面怎么办？<span class="qmark" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>按 S 键或点击画面右下角的字幕图标即可呼出设置面板，字号支持六档调节，位置可在底部安全区内上下移动，透明度也可单独调整，宽屏模式下默认贴合画面下缘。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">更新频率是怎么安排的？<span class="qmark" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>更新巡检采用全天候轮询机制，剧集新集上线后一般在数十分钟内完成索引，收藏清单会同步显示更新提示。遇到节假日档期集中上线的情况，机房侧会提前扩容以保证加载速度。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN -->
+  <section id="join">
+    <div class="wrap">
+      <div class="join">
+        <div class="join-grid">
+          <div>
+            <h2>把七七影大全追剧电脑版装到你的桌面</h2>
+            <p>适配 Windows 与 macOS 双平台，安装包轻量，安装完成后即可直接把在追的剧集拖进播放列表。现在获取，今晚就能在大屏上接着看。</p>
+            <div class="join-actions">
+              <a class="btn btn-primary" href="#top">Windows 版下载</a>
+              <a class="btn btn-ghost" href="#top">macOS 版下载</a>
+            </div>
+            <div class="share-row">
+              <button class="btn-mini" id="copyLink" type="button">复制页面链接</button>
+              <button class="btn-mini" id="shareTip" type="button">分享给追剧搭子</button>
+            </div>
+          </div>
+          <ul class="join-list">
+            <li>支持小窗、全屏与置顶三种播放模式</li>
+            <li>收藏清单与观看进度账号级同步</li>
+            <li>多线路切换不丢失当前进度</li>
+            <li>快捷键全流程操控，无需鼠标</li>
+            <li>夜间低亮模式，暗环境下不刺眼</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h4>七七影大全追剧电脑版</h4>
+        <p>面向桌面大屏的影视聚合追剧工具，专注连续观看体验：连播、换线、收藏与字幕设置都在一个窗口里完成。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <ul class="footer-links">
+          <li><a href="#features">核心功能</a></li>
+          <li><a href="#library">片库筛选</a></li>
+          <li><a href="#platform">大屏体验</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>使用帮助</h4>
+        <ul class="footer-links">
+          <li><a href="#join">客户端获取</a></li>
+          <li><a href="#faq">字幕与快捷键</a></li>
+          <li><a href="#library">收藏清单管理</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 七七影大全追剧电脑版 · 桌面端追剧体验记录</span>
+      <span>页面内容更新于 2026 年 12 月 24 日</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 移动端导航折叠 ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- 片库数据 ---------- */
+  var DATA = [
+    { title:'长街灯火', type:'都市', year:'2026', ep:'38集', img:'https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?auto=format&fit=crop&w=700&q=80', desc:'都市生活群像，讲述老城区一条街上的邻里故事。', likes:1284, hot:true },
+    { title:'雾港回声', type:'悬疑', year:'2026', ep:'24集', img:'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=700&q=80', desc:'悬疑推理线索层层推进，港口失踪案的真相反转不断。', likes:962, hot:false },
+    { title:'青玉案中案', type:'古装', year:'2025', ep:'46集', img:'https://images.unsplash.com/photo-1524230572899-a752b3835840?auto=format&fit=crop&w=700&q=80', desc:'古装传奇权谋线交织，一封密函牵出二十年旧案。', likes:1531, hot:true },
+    { title:'雪线之上', type:'纪录', year:'2026', ep:'12集', img:'https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=700&q=80', desc:'自然纪录，跟拍高原野生动物迁徙的完整四季。', likes:604, hot:false },
+    { title:'星轨少年', type:'动画', year:'2026', ep:'26集', img:'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=700&q=80', desc:'国漫动画，少年在星河观测站寻找失踪的导师。', likes:1188, hot:true },
+    { title:'深夜食堂的第七桌', type:'都市', year:'2025', ep:'30集', img:'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=700&q=80', desc:'都市生活短剧集，每集一位深夜来客的独白故事。', likes:845, hot:false },
+    { title:'第七个证人', type:'悬疑', year:'2026', ep:'20集', img:'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=700&q=80', desc:'悬疑推理，庭审现场的证词与监控录像互相矛盾。', likes:1102, hot:true },
+    { title:'云梯记', type:'古装', year:'2026', ep:'42集', img:'https://images.unsplash.com/photo-1541447271487-09612b3f49f7?auto=format&fit=crop&w=700&q=80', desc:'古装传奇，边关守将与商队少年的十年之约。', likes:733, hot:false },
+    { title:'海岸线慢行', type:'纪录', year:'2026', ep:'10集', img:'https://images.unsplash.com/photo-1505142468610-359e7d316be0?auto=format&fit=crop&w=700&q=80', desc:'自然纪录，沿东部海岸线记录四季潮汐与渔村生活。', likes:521, hot:false },
+    { title:'纸鸢与风', type:'动画', year:'2025', ep:'22集', img:'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=700&q=80', desc:'国漫动画，少年学艺放纸鸢，追逐一场迟到的雨季。', likes:688, hot:false },
+    { title:'直播间的凌晨四点', type:'都市', year:'2026', ep:'28集', img:'https://images.unsplash.com/photo-1483721310020-03333e577078?auto=format&fit=crop&w=700&q=80', desc:'都市生活，新锐主播在流量与现实之间寻找平衡。', likes:914, hot:false },
+    { title:'空白档案', type:'悬疑', year:'2026', ep:'18集', img:'https://images.unsplash.com/photo-1502134249126-9f3755a50d78?auto=format&fit=crop&w=700&q=80', desc:'悬疑推理，情报员发现自己的人生档案被完全抹去。', likes:1276, hot:true }
+  ];
+
+  var grid = document.getElementById('mediaGrid');
+  var emptyHint = document.getElementById('emptyHint');
+  var activeType = 'all';
+  var keyword = '';
+
+  function render(){
+    var list = DATA.filter(function(item){
+      var matchType = activeType === 'all' || item.type === activeType;
+      var matchKey = !keyword || (item.title + item.type + item.desc).toLowerCase().indexOf(keyword) > -1;
+      return matchType && matchKey;
+    });
+
+    grid.innerHTML = list.map(function(item, idx){
+      var badge = item.hot ? '<span class="badge hot">近期热门</span>' : '<span class="badge">' + item.type + '</span>';
+      return '<article class="media" data-index="' + idx + '">' +
+        '<div class="media-thumb">' + badge +
+          '<img src="' + item.img + '" alt="七七影大全追剧电脑版片库中的《' + item.title + '》封面图" loading="lazy" width="700" height="438">' +
+        '</div>' +
+        '<div class="media-body">' +
+          '<h3>' + item.title + '</h3>' +
+          '<div class="media-meta"><span>' + item.type + '</span><span>' + item.year + '</span><span>' + item.ep + '</span></div>' +
+          '<p>' + item.desc + '</p>' +
+          '<div class="media-foot">' +
+            '<button class="like-btn" type="button" data-likes="' + item.likes + '" aria-label="为《' + item.title + '》点赞">' +
+              '<span aria-hidden="true">♥</span><span class="like-num">' + item.likes + '</span>' +
+            '</button>' +
+            '<button class="fav-btn" type="button" aria-label="收藏《' + item.title + '》">收藏</button>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+
+    emptyHint.hidden = list.length !== 0;
+  }
+
+  /* ---------- 类型筛选 ---------- */
+  var chips = document.getElementById('chips');
+  chips.addEventListener('click', function(e){
+    var btn = e.target.closest('.chip');
+    if(!btn) return;
+    Array.prototype.forEach.call(chips.querySelectorAll('.chip'), function(c){
+      c.classList.remove('is-active');
+      c.setAttribute('aria-selected','false');
+    });
+    btn.classList.add('is-active');
+    btn.setAttribute('aria-selected','true');
+    activeType = btn.dataset.type;
+    render();
+  });
+
+  /* ---------- 关键词搜索 ---------- */
+  var searchInput = document.getElementById('searchInput');
+  function doSearch(){
+    keyword = searchInput.value.trim().toLowerCase();
+    render();
+    if(keyword){
+      showToast(keyword ? '已按「' + searchInput.value.trim() + '」筛选片库' : '已重置筛选');
+    }else{
+      showToast('已显示全部条目');
+    }
+  }
+  document.getElementById('searchBtn').addEventListener('click', doSearch);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); doSearch(); }
+  });
+  searchInput.addEventListener('input', function(){
+    if(searchInput.value.trim() === '' && keyword !== ''){ keyword = ''; render(); }
+  });
+
+  /* ---------- 点赞 / 收藏（事件委托） ---------- */
+  grid.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like-btn');
+    if(likeBtn){
+      var numEl = likeBtn.querySelector('.like-num');
+      var base = parseInt(likeBtn.dataset.likes, 10);
+      var liked = likeBtn.classList.toggle('is-liked');
+      numEl.textContent = liked ? base + 1 : base;
+      showToast(liked ? '已点赞，感谢支持' : '已取消点赞');
+      return;
+    }
+    var favBtn = e.target.closest('.fav-btn');
+    if(favBtn){
+      var faved = favBtn.classList.toggle('is-fav');
+      favBtn.textContent = faved ? '已收藏' : '收藏';
+      showToast(faved ? '已加入追更清单' : '已移出追更清单');
+    }
+  });
+
+  /* ---------- FAQ 折叠 ---------- */
+  document.getElementById('faqList').addEventListener('click', function(e){
+    var q = e.target.closest('.faq-q');
+    if(!q) return;
+    var item = q.parentElement;
+    var open = item.classList.toggle('is-open');
+    q.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  /* ---------- 复制链接 / 分享 ---------- */
+  var copyBtn = document.getElementById('copyLink');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    function done(){
+      copyBtn.classList.add('is-done');
+      copyBtn.textContent = '链接已复制';
+      showToast('页面链接已复制到剪贴板');
+      setTimeout(function(){
+        copyBtn.classList.remove('is-done');
+        copyBtn.textContent = '复制页面链接';
+      }, 2000);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){ showToast('复制失败，请手动复制地址栏链接'); });
+    }else{
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  var shareBtn = document.getElementById('shareTip');
+  shareBtn.addEventListener('click', function(){
+    shareBtn.classList.add('is-done');
+    shareBtn.textContent = '分享提示已开启';
+    showToast('已生成分享提示，把本页发给一起追剧的朋友吧');
+    setTimeout(function(){
+      shareBtn.classList.remove('is-done');
+      shareBtn.textContent = '分享给追剧搭子';
+    }, 2200);
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, { passive:true });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+
+  render();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "七七影大全追剧电脑版",
+  "alternateName": "七七影电脑端追剧",
+  "url": "https://www.example.com/",
+  "description": "面向桌面大屏的影视聚合追剧工具，支持剧集连播、多线路切换、收藏管理与字幕设置。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "七七影大全追剧电脑版",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=600&q=80"
+    }
+  },
+  "dateModified": "2026-12-24"
+}
+</script>
+</body>
+</html>
